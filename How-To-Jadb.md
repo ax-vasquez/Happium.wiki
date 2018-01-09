@@ -11,6 +11,8 @@ You can find out more about the `Jadb` library here: https://github.com/vidstige
        - Must also add `..\Android\SDK\platform-tools\` to system PATH variable
    3. `adb` server is started on host machine
        - If not, Happium will return `Connection Refused` errors since `Jadb` cannot connect to `adb` server
+       - You can start the `adb` server simply by entering the command `adb devices` in the command line/terminal
+          - This automatically starts the `adb` server if not already running
 
 # Connected Device Monitoring
 Happium features a connected Android device live-feed in the form of a rudimentary internal API (located, by default, at `http://localhost:8001/android_devices`). This feed is maintained by a listener class provided by `Jadb`, `DeviceDetectionListener`, which monitors the host machine for Android device connection events (connect or disconnect). 
