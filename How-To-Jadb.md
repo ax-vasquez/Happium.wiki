@@ -19,7 +19,7 @@ Happium features a connected Android device live-feed in the form of a rudimenta
 
 In Happium, each connection event triggers the application to drop all entries previously in the connected device table before being re-populated by the list returned from the connection event.
 
-## Device Monitor `onDetect()` Implementation - `AndroidConnectionListenerService`
+## `AndroidConnectionListenerService` Snippet
 ```java
     @Override
     public void onDetect(List<JadbDevice> connectedJadbDevices) {
