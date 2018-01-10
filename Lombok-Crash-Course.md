@@ -41,11 +41,29 @@ dependencies {
 ### Gradle Brain Candy!
 Notice anything about that `compile()` statement? The information there looks suspiciously like the Maven dependency shown above. Well, as I mentioned, Gradle can be configured to use a number of dependency source repositories. `mavenCentral()` tells Gradle to use the central Maven repository, which enables Gradle to import any of the dependencies that live there via the statements provided in the `dependencies` block.
 
-Gradle dependency declaration syntax typically requires three pieces of information; `groupId`, `artifactId`, and `version` (though version can be left off in many cases). If you refer up to the Maven installation example, all three pieces of information are made available by Maven. In fact, you can import any dependency from Maven by knowing the Maven import XML alone. Just follow this general convention:
+Gradle dependency declaration syntax typically requires three pieces of information; `groupId`, `artifactId`, and `version` (though version can be left off in many cases). If you refer up to the Maven installation example, you'll see that all three pieces of information are made available by Maven. In fact, you can import any dependency from Maven by knowing the Maven import XML alone. Just follow this general convention:
 
 ```bash
 Gradle Dependency Declaration Convention groupId:artifactId:version
 ```
+
+Say you have the following dummy Maven dependency:
+
+```xml
+<dependency>
+    <groupId>com.fake-group</groupId>
+    <artifactId>fake-artifact</artifactId>
+    <version>1.9-CakeIsDelicious</version>
+</dependency>
+```
+
+To convert this dependency to a Gradle one (without considering the source repositories for this example), you would put the following in your `dependencies` block:
+
+```gradle
+compile('com.fake-group:fake-artifact:1.9-CakeIsDelicious' )
+```
+
+You may have noticed I put some nonsense in the version string - this was done to illustrate that the version value does not need to be a numerical value - it's entirely arbitrary and dependent upon how the dependency developers prefer to name their versions. Specifically, in the Spring framework, you'll often see non-numerical versions such as `Brixton.RELEASE`. Though this is not typical versioning convention, it is perfectly valid to both Maven and Gradle.
 
 ## Intellij Configuration
 LOMBOK DOES IMMEDIATELY WORK AFTER IMPORTING IT TO A PROJECT. I cannot stress this enough - most of the time, Intellij will issue a warning that Annotation Processing is not enabled, but this does not always happen. *If you are unable to call a Lombok-generated getter or setter (and you are certain you coded it correctly), then odds are Annotation Processing is disabled*. In my experience, Annotation Processing would frequently toggle itself off when switching between projects - again, sometimes with the Intellij warning, other times without.
