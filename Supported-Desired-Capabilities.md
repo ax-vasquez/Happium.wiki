@@ -21,6 +21,9 @@ The following snippet represents a "skeleton" capability - it does not contain a
     ],
     "android": [
       ""
+    ],
+    "global": [
+      ""
     ]
   },
   "dependent_capabilities": [
