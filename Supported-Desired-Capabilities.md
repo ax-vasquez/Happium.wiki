@@ -49,12 +49,12 @@ The following snippet represents a "skeleton" capability - it does not contain a
    - Use this array to provide tips on how to use this capability
    - Also a good idea to add observations to these tips so that all working with Happium are also aware
 * `alternate_capabilites`
-   - This is attribute may not always exist
+   - This is attribute may be empty if not applicable
    - Indicates which capabilities can be used INSTEAD of this capability (to achieve a similar result)
       - e.g. Switching out the `app` capability for `bundleId` + `udid` (on iOS) or for `appPackage` + `appActivity` + `udid` (on Android)
    - If this attribute exists, it should have two nested arrays; one for iOS alternate capabilities and the other for Android
 * `dependent_capabilities`
-   - This attribute may not always exist
+   - This is attribute may be empty if not applicable
    - Indicates the other capabilities that must also be enabled in order for this capability to work
 
 # Built-In Capability Support
