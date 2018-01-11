@@ -6,9 +6,7 @@ The following snippet represents a "skeleton" capability - it does not contain a
 
 ```json
   "capability_name": "",
-  "supported_platform" : [
-    "ios", "android", "global"
-  ],
+  "supported_platform" : "",
   "required_capability": false,
   "description": "",
   "accepted_values" : {
