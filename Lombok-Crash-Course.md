@@ -66,7 +66,17 @@ compile('com.fake-group:fake-artifact:1.9-CakeIsDelicious' )
 You may have noticed I put some nonsense in the version string - this was done to illustrate that the version value does not need to be a numerical value - it's entirely arbitrary and dependent upon how the dependency developers prefer to name their versions. Specifically, in the Spring framework, you'll often see non-numerical versions such as `Brixton.RELEASE`. Though this is not typical versioning convention, it is perfectly valid to both Maven and Gradle.
 
 ## Intellij Configuration
-LOMBOK DOES NOT IMMEDIATELY WORK AFTER IMPORTING IT TO A PROJECT. I cannot stress this enough - most of the time, Intellij will issue a warning that Annotation Processing is not enabled, but this does not always happen. *If you are unable to call a Lombok-generated getter or setter (and you are certain you coded it correctly), then odds are Annotation Processing is disabled*. In my experience, Annotation Processing would frequently toggle itself off when switching between projects - again, sometimes with the Intellij warning, other times without.
+Intellij requires three things be done before Lombok will work:
+   1. Import the version of Lombok to install from the [Lombok Project in Maven](https://mvnrepository.com/artifact/org.projectlombok/lombok-maven)
+       - Maven users need only copy the XML block for the corresponding version into their `pom.xml` file
+       - Gradle users take note of the `groupId`, `artifactId` and `version`
+   2. Add the [Intellij Lombok Plugin](https://plugins.jetbrains.com/plugin/6317-lombok-plugin) to your Intellij installation
+   3. Enable `Annotation Processing`
+
+If Lombok is still not working for you, revisit the steps above and confirm your setup is correct. It's possible your project structure may be incorrect if you continue to have problems, but this type of issue is beyond the scope of this guide.
+
+### Lombok Plugin
+Intellij needs the Lombok plugin to work. Follow the steps here to learn how to do this: [Lombok Installation - Intellij](https://projectlombok.org/setup/intellij)
 
 ### Enable Annotation Processing in Intellij
 Fortunately, enabling Annotation Processing is easy to do. The following steps outline how to enable this on WINDOWS:
